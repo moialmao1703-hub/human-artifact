@@ -9,7 +9,7 @@
             --primary-color: #ffa500;
             --bg-color: #007a00; /* Rich green background */
             --text-color: #ffffff;
-            --muted-color: #000000; /* Changed paragraph text to black for high contrast */
+            --muted-color: #000000; /* Pure black for high contrast */
         }
 
         body {
@@ -47,7 +47,7 @@
 
         .container {
             max-width: 1100px;
-            margin: 60px auto;
+            margin: 50px auto;
             padding: 0 20px;
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
@@ -73,7 +73,7 @@
 
         .content p {
             font-size: 1.05rem;
-            color: var(--muted-color); /* Now pure black for readability */
+            color: var(--muted-color);
             margin-bottom: 30px;
             font-weight: 500;
         }
@@ -99,6 +99,107 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
+        /* Interactive Infographic Section Styling */
+        .infographic-section {
+            max-width: 1100px;
+            margin: 40px auto 80px auto;
+            padding: 0 20px;
+        }
+
+        .infographic-card {
+            background-color: #ffffff;
+            color: #2c2c2c;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-top: 6px solid var(--primary-color);
+        }
+
+        .infographic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .step-indicator {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #cc7a00;
+            font-weight: 700;
+        }
+
+        .step-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background-color: #ffa500;
+            color: #000;
+        }
+
+        .infographic-body h3 {
+            font-size: 2rem;
+            margin-top: 0;
+            color: #006600;
+        }
+
+        .infographic-body p {
+            font-size: 1.1rem;
+            color: #444;
+            line-height: 1.7;
+        }
+
+        .source-box {
+            background-color: #fcf6ef;
+            border-left: 4px solid #ffa500;
+            padding: 12px 20px;
+            margin-top: 25px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            color: #664d00;
+        }
+
+        .infographic-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background-color: #006600;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .control-btn:hover {
+            background-color: #004d00;
+        }
+
         @media (max-width: 768px) {
             .container {
                 grid-template-columns: 1fr;
@@ -106,6 +207,11 @@
             }
             .content h1 {
                 font-size: 2.2rem;
+            }
+            .infographic-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
             }
         }
     </style>
@@ -128,8 +234,7 @@
                 <span class="tag">Technology</span>
                 <span class="tag">Neuroscience</span>
                 <span class="tag">Cognition</span>
-                <span class="tag">Artificial Intelligence</span>
-                <span class="tag">Agency</span>
+                <span class="tag">AI & Agency</span>
             </div>
         </div>
 
@@ -138,5 +243,100 @@
         </div>
     </main>
 
+    <!-- Interactive Infographic Section -->
+    <section class="infographic-section">
+        <div class="infographic-card">
+            <div class="infographic-header">
+                <div>
+                    <span class="step-indicator" id="stepIndicator">Stage 1 of 4</span>
+                    <h4 style="margin: 5px 0 0 0; color: #222;">Interactive Tech Evolution: The Spread of Communication</h4>
+                </div>
+                <div class="step-tabs">
+                    <button class="tab-btn active" onclick="goToStep(0)">1. Orality</button>
+                    <button class="tab-btn" onclick="goToStep(1)">2. Manuscripts</button>
+                    <button class="tab-btn" onclick="goToStep(2)">3. Print</button>
+                    <button class="tab-btn" onclick="goToStep(3)">4. Electronic & AI</button>
+                </div>
+            </div>
+
+            <div class="infographic-body">
+                <h3 id="stepTitle">Orality (Spoken Word & Memory)</h3>
+                <p id="stepDescription">Before written symbols, human knowledge and cultural heritage were preserved entirely through spoken traditions, rhythm, and communal memory. Human cognition was heavily adapted for storytelling and interpersonal mnemonic structures.</p>
+                <div class="source-box" id="stepSource">
+                    <strong>Historical Source / Context:</strong> Walter Ong, <em>Orality and Literacy</em> — Examining how the spoken word structured early human consciousness and social bonds before externalized recording technologies.
+                </div>
+            </div>
+
+            <div class="infographic-controls">
+                <button class="control-btn" onclick="prevStep()">← Previous Stage</button>
+                <span id="progressText" style="font-size: 0.9rem; color: #666; font-weight: 600;">Click tabs or buttons to explore</span>
+                <button class="control-btn" onclick="nextStep()">Next Stage →</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const infographicData = [
+            {
+                indicator: "Stage 1 of 4",
+                title: "Orality (Spoken Word & Memory)",
+                description: "Before written symbols, human knowledge and cultural heritage were preserved entirely through spoken traditions, rhythm, and communal memory. Human cognition was heavily adapted for storytelling and interpersonal mnemonic structures.",
+                source: "Walter Ong, <em>Orality and Literacy</em> — Examining how the spoken word structured early human consciousness and social bonds before externalized recording technologies."
+            },
+            {
+                indicator: "Stage 2 of 4",
+                title: "Manuscripts & Monastic Labor",
+                description: "Hand-copied texts produced by scribes and monks. Books were extraordinarily rare, taking months of skilled labor per volume. Knowledge was tightly controlled, scarce, and restricted to elite institutional spheres.",
+                source: "Course Module Readings on Pre-Print Media History — Analyzing the high friction and high cost associated with preserving and transmitting written knowledge."
+            },
+            {
+                indicator: "Stage 3 of 4",
+                title: "The Printing Press (Gutenberg, 15th Century)",
+                description: "Movable type revolutionized the spread of knowledge across Europe. It transformed books from elite luxury artifacts into mass media, standardizing languages and drastically accelerating scientific and philosophical revolutions.",
+                source: "Elizabeth Eisenstein, <em>The Printing Press as an Agent of Change</em> — Documenting the systemic shifts in worldviews triggered by mass reproducible text."
+            },
+            {
+                indicator: "Stage 4 of 4",
+                title: "Electronic & Algorithmic Age",
+                description: "From broadcast media to digital networks and autonomous artificial intelligence. Information is instantaneous and overwhelming. Algorithms now curate our realities, reshaping human attention, agency, and decision-making.",
+                source: "Course Core Themes & Mustafa Suleyman, <em>The Coming Wave</em> — Evaluating the profound dilemmas of technological acceleration and autonomous machine systems."
+            }
+        ];
+
+        let currentStep = 0;
+
+        function updateInfographic() {
+            const data = infographicData[currentStep];
+            document.getElementById('stepIndicator').innerText = data.indicator;
+            document.getElementById('stepTitle').innerText = data.title;
+            document.getElementById('stepDescription').innerText = data.description;
+            document.getElementById('stepSource').innerHTML = `<strong>Historical Source / Context:</strong> ${data.source}`;
+
+            // Update tab button highlights
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach((tab, index) => {
+                if (index === currentStep) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+        }
+
+        function nextStep() {
+            currentStep = (currentStep + 1) % infographicData.length;
+            updateInfographic();
+        }
+
+        function prevStep() {
+            currentStep = (currentStep - 1 + infographicData.length) % infographicData.length;
+            updateInfographic();
+        }
+
+        function goToStep(index) {
+            currentStep = index;
+            updateInfographic();
+        }
+    </script>
 </body>
 </html>
