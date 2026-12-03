@@ -1,341 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Human Artifact | Portfolio</title>
-    <style>
-        :root {
-            --primary-color: #ffa500;
-            --bg-color: #007a00; /* Rich green background */
-            --text-color: #ffffff;
-            --muted-color: #000000; /* Pure black for high contrast */
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-
-        header {
-            background-color: #006600;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--primary-color);
-        }
-
-        .site-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #ffa500;
-            text-decoration: none;
-        }
-
-        .nav-right {
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            color: #ffa500;
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 50px auto;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .content h2 {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #ffa500;
-            margin-bottom: 10px;
-        }
-
-        .content h1 {
-            font-size: 3rem;
-            line-height: 1.1;
-            margin-top: 0;
-            color: #ffffff;
-            font-weight: 800;
-        }
-
-        .content p {
-            font-size: 1.05rem;
-            color: var(--muted-color);
-            margin-bottom: 30px;
-            font-weight: 500;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .tag {
-            background-color: #ffe6cc;
-            color: #cc7a00;
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .image-container img {
-            width: 100%;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Interactive Infographic Section Styling */
-        .infographic-section {
-            max-width: 1100px;
-            margin: 40px auto 80px auto;
-            padding: 0 20px;
-        }
-
-        .infographic-card {
-            background-color: #ffffff;
-            color: #2c2c2c;
-            border-radius: 16px;
-            padding: 40px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            border-top: 6px solid var(--primary-color);
-        }
-
-        .infographic-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 15px;
-        }
-
-        .step-indicator {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #cc7a00;
-            font-weight: 700;
-        }
-
-        .step-tabs {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            background: #f0f0f0;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            font-weight: 600;
-            color: #555;
-            transition: all 0.2s ease;
-        }
-
-        .tab-btn.active {
-            background-color: #ffa500;
-            color: #000;
-        }
-
-        .infographic-body h3 {
-            font-size: 2rem;
-            margin-top: 0;
-            color: #006600;
-        }
-
-        .infographic-body p {
-            font-size: 1.1rem;
-            color: #444;
-            line-height: 1.7;
-        }
-
-        .source-box {
-            background-color: #fcf6ef;
-            border-left: 4px solid #ffa500;
-            padding: 12px 20px;
-            margin-top: 25px;
-            border-radius: 0 8px 8px 0;
-            font-size: 0.9rem;
-            color: #664d00;
-        }
-
-        .infographic-controls {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 30px;
-            align-items: center;
-        }
-
-        .control-btn {
-            background-color: #006600;
-            color: white;
-            border: none;
-            padding: 10px 22px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: background 0.2s;
-        }
-
-        .control-btn:hover {
-            background-color: #004d00;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                grid-template-columns: 1fr;
-                margin: 30px auto;
-            }
-            .content h1 {
-                font-size: 2.2rem;
-            }
-            .infographic-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Artifact | Moises Almao</title>
+<style>
+:root{--orange:#ffa500;--green:#007a00;--dark:#006600;--ink:#2c2c2c}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--green);color:#fff;margin:0;line-height:1.6}
+header{background:var(--dark);padding:20px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--orange)}
+.site-title{font-size:1.1rem;font-weight:600;color:var(--orange);text-decoration:none}
+.nav-right{font-size:.85rem;letter-spacing:1px;color:var(--orange);text-transform:uppercase;font-weight:700}
+.container{max-width:1100px;margin:50px auto;padding:0 20px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.content h2{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--orange);margin-bottom:10px}
+.content h1{font-size:3rem;line-height:1.1;margin-top:0;font-weight:800}
+.content p{font-size:1.05rem;color:#fff;margin-bottom:30px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:#ffe6cc;color:#7a4500;padding:8px 16px;border-radius:50px;font-size:.85rem;font-weight:600}
+.image-container img{width:100%;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.section{max-width:1100px;margin:40px auto 60px;padding:0 20px}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:36px;box-shadow:0 15px 35px rgba(0,0,0,.2);border-top:6px solid var(--orange)}
+.card h3{font-size:2rem;margin:0 0 6px;color:var(--dark)}
+.lead{color:#444;margin:0 0 20px}
+.section-title{color:#fff;font-size:1.6rem;margin:0 0 6px}
+.section-sub{margin:0 0 18px;max-width:75ch}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pick,.tab-btn{background:#f0f0f0;border:none;padding:8px 14px;border-radius:20px;font-size:.85rem;cursor:pointer;font-weight:600;color:#444}
+.pick[aria-pressed=true],.tab-btn.active{background:var(--orange);color:#000}
+.pick:focus-visible,.control-btn:focus-visible,.tab-btn:focus-visible{outline:3px solid #000;outline-offset:2px}
+.note{background:#fff3df;border-left:4px solid var(--orange);padding:12px 18px;border-radius:0 8px 8px 0;font-size:.92rem;color:#4a3300;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:#f7f9f7;border:1px solid #dde6dd;border-radius:12px;padding:18px}
+.panel h4{margin:0 0 8px;color:var(--dark);font-size:1rem}
+.panel p,.panel li{font-size:.95rem;color:#333;margin:0 0 6px}
+.panel ul{margin:0;padding-left:20px}
+.meter{height:10px;background:#e3e3e3;border-radius:6px;overflow:hidden;margin:8px 0}
+.meter span{display:block;height:100%;background:var(--dark)}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.8rem;font-weight:700;margin-bottom:8px}
+.b-pro{background:#d4f1d4;color:#0b4d0b}.b-grad{background:#ffe3c2;color:#7a3d00}.b-court{background:#fff0a8;color:#5a4700}.b-mixed{background:#e0e7ff;color:#1f2a6b}
+.wide{grid-column:1/-1}
+.human{background:#fff3df;border-color:#f0d3a0}
+.sources a{color:#0b4d0b;font-weight:600}
+.sources li{margin-bottom:4px}
+.verified{font-size:.8rem;color:#666;margin-top:16px}
+.step-indicator{font-size:.85rem;letter-spacing:2px;color:#7a4500;font-weight:700}
+.info-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #eee;padding-bottom:15px;margin-bottom:20px}
+.step-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.source-box{background:#fcf6ef;border-left:4px solid var(--orange);padding:12px 20px;margin-top:20px;border-radius:0 8px 8px 0;font-size:.9rem;color:#664d00}
+.controls{display:flex;justify-content:space-between;margin-top:24px;align-items:center;gap:10px}
+.control-btn{background:var(--dark);color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600}
+.control-btn:hover{background:#004d00}
+footer{text-align:center;padding:30px 20px 50px;font-size:.85rem}
+@media(max-width:768px){.container{grid-template-columns:1fr;margin:30px auto}.content h1{font-size:2.2rem}.grid{grid-template-columns:1fr}header{padding:16px 20px}.card{padding:22px}}
+</style>
 </head>
 <body>
+<header>
+  <a href="#" class="site-title">Moises Almao 🧠</a>
+  <div class="nav-right">Humans × Technology</div>
+</header>
 
-    <header>
-        <a href="#" class="site-title">Moises Almao 🧠</a>
-        <div class="nav-right">Humans × Technology</div>
-    </header>
+<main class="container">
+  <div class="content">
+    <h2>Honors Seminar</h2>
+    <h1>My Human Artifact</h1>
+    <p>Hi! I'm Moises Almao, a Psychology and Behavioral Neuroscience student at FIU. This site is the home of my Human Artifact. Pick a career below to see how AI is changing the work, how federal student-loan rules treat the degree, and how to adapt.</p>
+    <div class="tags">
+      <span class="tag">Humanity</span><span class="tag">Technology</span><span class="tag">Neuroscience</span><span class="tag">Cognition</span><span class="tag">AI &amp; Agency</span>
+    </div>
+  </div>
+  <div class="image-container">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1000&auto=format&fit=crop" alt="Workspace aesthetic">
+  </div>
+</main>
 
-    <main class="container">
-        <div class="content">
-            <h2>Honors Seminar</h2>
-            <h1>My Human Artifact</h1>
-            <p>Hi! I'm Moises Almao, a Psychology and Behavioral Neuroscience student at FIU. This webpage serves as the home of my Human Artifact as I explore the intersection of human experience, agency, and technology throughout the semester.</p>
-            
-            <div class="tags">
-                <span class="tag">Humanity</span>
-                <span class="tag">Technology</span>
-                <span class="tag">Neuroscience</span>
-                <span class="tag">Cognition</span>
-                <span class="tag">AI & Agency</span>
-            </div>
-        </div>
+<!-- CAREER EXPLORER -->
+<section class="section" id="explorer">
+  <h2 class="section-title">Career Explorer: AI and the Loan Rules</h2>
+  <p class="section-sub">Two forces are reshaping career paths: AI changing what the work looks like, and new federal loan caps changing how graduate school gets paid for. Choose a field.</p>
+  <div class="card">
+    <div class="picker" id="picker" role="group" aria-label="Choose a career"></div>
+    <div class="note"><strong>Read this first:</strong> The Department of Education's "professional degree" label only decides federal loan limits. It does not change what a degree means academically or for licensure. A nurse, teacher, or architect is still fully qualified. The label affects how much you can borrow.</div>
+    <div id="career"></div>
+    <p class="verified">Loan-policy details checked Dec 3, 2026. Litigation is ongoing and rules can change, so confirm with your school's financial aid office. AI-impact sections are my own analysis, not forecasts.</p>
+  </div>
+</section>
 
-        <div class="image-container">
-            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1000&auto=format&fit=crop" alt="Workspace aesthetic">
-        </div>
-    </main>
+<!-- ORIGINAL INFOGRAPHIC (kept) -->
+<section class="section">
+  <h2 class="section-title">Context: How Technology Reshapes Us</h2>
+  <p class="section-sub">Every communication technology changed how humans think and work. AI is the latest.</p>
+  <div class="card">
+    <div class="info-head">
+      <div><span class="step-indicator" id="stepIndicator">Stage 1 of 4</span>
+        <h4 style="margin:5px 0 0;color:#222">Interactive Tech Evolution: The Spread of Communication</h4></div>
+      <div class="step-tabs" id="stepTabs">
+        <button class="tab-btn active" onclick="goToStep(0)">1. Orality</button>
+        <button class="tab-btn" onclick="goToStep(1)">2. Manuscripts</button>
+        <button class="tab-btn" onclick="goToStep(2)">3. Print</button>
+        <button class="tab-btn" onclick="goToStep(3)">4. Electronic &amp; AI</button>
+      </div>
+    </div>
+    <h3 id="stepTitle" style="margin-top:0;color:#006600;font-size:1.7rem"></h3>
+    <p id="stepDescription" style="font-size:1.05rem;color:#444"></p>
+    <div class="source-box" id="stepSource"></div>
+    <div class="controls">
+      <button class="control-btn" onclick="prevStep()">← Previous</button>
+      <span style="font-size:.9rem;color:#666;font-weight:600">Click tabs or buttons to explore</span>
+      <button class="control-btn" onclick="nextStep()">Next →</button>
+    </div>
+  </div>
+</section>
 
-    <!-- Interactive Infographic Section -->
-    <section class="infographic-section">
-        <div class="infographic-card">
-            <div class="infographic-header">
-                <div>
-                    <span class="step-indicator" id="stepIndicator">Stage 1 of 4</span>
-                    <h4 style="margin: 5px 0 0 0; color: #222;">Interactive Tech Evolution: The Spread of Communication</h4>
-                </div>
-                <div class="step-tabs">
-                    <button class="tab-btn active" onclick="goToStep(0)">1. Orality</button>
-                    <button class="tab-btn" onclick="goToStep(1)">2. Manuscripts</button>
-                    <button class="tab-btn" onclick="goToStep(2)">3. Print</button>
-                    <button class="tab-btn" onclick="goToStep(3)">4. Electronic & AI</button>
-                </div>
-            </div>
+<footer>Moises Almao · FIU Honors Seminar · Human Artifact, Fall 2026</footer>
 
-            <div class="infographic-body">
-                <h3 id="stepTitle">Orality (Spoken Word & Memory)</h3>
-                <p id="stepDescription">Before written symbols, human knowledge and cultural heritage were preserved entirely through spoken traditions, rhythm, and communal memory. Human cognition was heavily adapted for storytelling and interpersonal mnemonic structures.</p>
-                <div class="source-box" id="stepSource">
-                    <strong>Historical Source / Context:</strong> Walter Ong, <em>Orality and Literacy</em> — Examining how the spoken word structured early human consciousness and social bonds before externalized recording technologies.
-                </div>
-            </div>
+<script>
+/* ---------- CAREER DATA ----------
+   exposure: 1-5 (my qualitative estimate). tier: pro | grad | court | mixed */
+const S = {
+  nurse:  {t:"Nurse.org: graduate nursing loan limits 2026", u:"https://nurse.org/news/graduate-nursing-loan-limits-2026/"},
+  oadn:   {t:"OADN: litigation and Congressional action update", u:"https://oadn.org/news/federal-graduate-loan-limits-update-litigation-and-congressional-action/"},
+  wsna:   {t:"WSNA: nursing graduate degrees designated professional, for now", u:"https://www.wsna.org/news/2026/nursing-graduate-degree-programs-designated-as-professional-for-now"},
+  ace:    {t:"ACE: Education Dept. final rule on graduate loan limits", u:"https://www.acenet.edu/News-Room/Pages/ED-Final-Rule-Locks-in-Restrictive-Grad-Loan-Limits-.aspx"},
+  abc:    {t:"ABC News: healthcare groups sue over loan caps", u:"https://abcnews.com/Politics/healthcare-groups-sue-trump-administration-student-loan-caps/story?id=133522818"},
+  komo:   {t:"KOMO Fact Check: new federal loan caps", u:"https://komonews.com/news/nation-world/fact-check-team-new-federal-loan-caps-could-make-some-graduate-degrees-harder-to-finance-grad-plus-program-health-mental"}
+};
+const careers = [
+ {id:"nursing", name:"Nursing", exposure:2, tier:"court", badge:"Professional status: temporary, in court",
+  ai:"AI is already taking over documentation, scheduling, and monitoring alerts. Ambient note-taking tools reduce charting time.",
+  human:"Bedside judgment, physical care, comforting patients and families, and catching what the data misses.",
+  aid:"The Department's final rule left graduate nursing off the professional list. A federal court temporarily blocked that definition in late June 2026, so MSN, DNP, and DNAP programs are currently treated as professional ($50,000/year, $200,000 total). Nursing PhD students were not included ($20,500/year, $100,000 total). Undergraduate nursing (ADN, BSN) is not affected. A final ruling could change this.",
+  tips:["Learn the AI charting and decision-support tools your hospital uses.","Check your program's classification with financial aid before each term.","Compare program-level caps, since schools can set lower limits.","Specialize where human judgment is central: critical care, anesthesia, mental health."],
+  src:["nurse","wsna","oadn"]},
+ {id:"law", name:"Law", exposure:4, tier:"pro", badge:"Professional degree (higher caps)",
+  ai:"Legal research, contract review, and first-draft memos are the most automatable parts of the work, and entry-level tasks are the most exposed.",
+  human:"Courtroom advocacy, negotiation, client trust, ethical judgment, and accountability for the advice given.",
+  aid:"The J.D. is on the Department's professional list: up to $50,000/year and $200,000 total in federal loans. Grad PLUS ended for new borrowers on July 1, 2026, so high-cost schools may leave a gap.",
+  tips:["Get fluent with AI research tools and learn to verify their output.","Build skills AI can't replace: oral advocacy, clinics, client interviewing.","Budget for the gap: private loans, scholarships, and school-specific aid.","Look at niches where trust and regulation matter most."],
+  src:["ace","abc"]},
+ {id:"medicine", name:"Medicine (M.D.)", exposure:3, tier:"pro", badge:"Professional degree (higher caps)",
+  ai:"AI is strong at imaging reads, triage support, and clinical notes. Expect it to change workflows more than replace physicians.",
+  human:"Diagnosis in messy real situations, procedures, breaking hard news, and carrying legal and moral responsibility.",
+  aid:"Medicine is on the professional list: up to $50,000/year and $200,000 total. Medical school often costs more than that, so many students will rely on scholarships, military programs, or private loans.",
+  tips:["Practice using clinical AI as a second opinion, not an authority.","Explore service-based funding (NHSC, military).","Develop communication skills; they become the differentiator.","Follow how your school plans to close the funding gap."],
+  src:["ace","abc"]},
+ {id:"engineering", name:"Engineering", exposure:3, tier:"grad", badge:"Graduate tier for master's/PhD",
+  ai:"AI coding assistants, generative design, and simulation speed up drafting and routine analysis. Junior-level repetitive tasks are most exposed.",
+  human:"Defining the right problem, safety and ethics, field judgment, licensure (P.E.) accountability, and teamwork across disciplines.",
+  aid:"Engineering is not on the professional list, so graduate students (M.S., PhD) fall under the lower tier: $20,500/year and $100,000 total. Undergraduate loan limits did not change, and many graduate engineers are funded by assistantships.",
+  tips:["Pursue assistantships or employer tuition benefits for graduate study.","Treat AI as a power tool: learn to prompt, test, and audit it.","Collect internships; hands-on experience is hard to automate.","Pick a specialty where safety and regulation require human sign-off."],
+  src:["ace","komo"]},
+ {id:"education", name:"Education", exposure:2, tier:"grad", badge:"Graduate tier",
+  ai:"AI can draft lesson plans, grade routine work, and tutor on demand. This shifts teacher time rather than replacing the role.",
+  human:"Mentoring, classroom community, reading a student's mood, and caring about kids as people.",
+  aid:"Graduate teaching and education programs were left off the professional list and fall under the lower tier ($20,500/year, $100,000 total). Undergraduate education degrees are not affected. Teachers may still have other help such as Public Service Loan Forgiveness and TEACH Grants (check current rules).",
+  tips:["Use AI for prep and paperwork, then spend the saved time on students.","Ask districts about tuition reimbursement for master's degrees.","Research PSLF and TEACH Grant eligibility early.","Teach AI literacy; it's becoming part of the job."],
+  src:["abc","komo"]},
+ {id:"psychology", name:"Psychology", exposure:2, tier:"mixed", badge:"Depends on the degree",
+  ai:"Chatbots and screening apps can offer low-level support, and AI can help with notes and scoring. They raise real questions about safety and trust.",
+  human:"The therapeutic relationship, reading nonverbal cues, ethics, crisis judgment, and research design and interpretation.",
+  aid:"Clinical psychology (PhD/PsyD) is on the professional list ($50,000/year, $200,000 total). Other graduate paths (counseling, school psychology, non-clinical master's or PhD programs) fall under the lower tier ($20,500/year, $100,000 total). Marriage and family therapy was among the programs excluded from professional status. Check how your specific program is classified.",
+  tips:["If aiming for graduate school, compare funded PhD programs with costly master's programs.","Build research and data skills: psychology plus analytics is in demand.","Learn how AI mental-health tools work so you can evaluate them.","Gain supervised clinical or lab experience early."],
+  src:["abc","ace"]},
+ {id:"architecture", name:"Architecture", exposure:3, tier:"grad", badge:"Graduate tier for M.Arch",
+  ai:"AI image generators and drafting automation speed up renderings, concept options, and documentation.",
+  human:"Site and community understanding, code and safety responsibility, client relationships, and design vision with licensure accountability.",
+  aid:"Architecture is not on the professional list, so graduate (M.Arch) borrowing falls under the lower tier: $20,500/year and $100,000 total. Compare accredited B.Arch routes and funded programs.",
+  tips:["Show a portfolio that includes sketching and process, not just renders.","Learn the AI and parametric tools firms are adopting.","Start accumulating licensure experience hours early.","Weigh B.Arch vs. M.Arch costs under the new caps."],
+  src:["ace","komo"]}
+];
+const tierClass={pro:"b-pro",grad:"b-grad",court:"b-court",mixed:"b-mixed"};
+const labels=["","Low","Low to moderate","Moderate","Moderate to high","High"];
 
-            <div class="infographic-controls">
-                <button class="control-btn" onclick="prevStep()">← Previous Stage</button>
-                <span id="progressText" style="font-size: 0.9rem; color: #666; font-weight: 600;">Click tabs or buttons to explore</span>
-                <button class="control-btn" onclick="nextStep()">Next Stage →</button>
-            </div>
-        </div>
-    </section>
+const picker=document.getElementById("picker"), out=document.getElementById("career");
+careers.forEach(c=>{
+  const b=document.createElement("button");
+  b.className="pick"; b.textContent=c.name; b.setAttribute("aria-pressed","false"); b.dataset.id=c.id;
+  b.onclick=()=>show(c.id); picker.appendChild(b);
+});
+function show(id){
+  const c=careers.find(x=>x.id===id);
+  picker.querySelectorAll(".pick").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+  out.innerHTML=`
+  <h3>${c.name}</h3>
+  <p class="lead">AI exposure: <strong>${labels[c.exposure]}</strong> (my estimate)</p>
+  <div class="grid">
+    <div class="panel"><h4>What AI is changing</h4>
+      <div class="meter" aria-hidden="true"><span style="width:${c.exposure*20}%"></span></div>
+      <p>${c.ai}</p></div>
+    <div class="panel human"><h4>What stays human</h4><p>${c.human}</p></div>
+    <div class="panel wide"><h4>Financial aid and the "professional degree" rule</h4>
+      <span class="badge ${tierClass[c.tier]}">${c.badge}</span><p>${c.aid}</p></div>
+    <div class="panel"><h4>How to thrive</h4><ul>${c.tips.map(t=>`<li>${t}</li>`).join("")}</ul></div>
+    <div class="panel sources"><h4>Sources on the loan rules</h4><ul>${c.src.map(k=>`<li><a href="${S[k].u}" target="_blank" rel="noopener">${S[k].t}</a></li>`).join("")}</ul></div>
+  </div>`;
+  out.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+show("nursing");
 
-    <script>
-        const infographicData = [
-            {
-                indicator: "Stage 1 of 4",
-                title: "Orality (Spoken Word & Memory)",
-                description: "Before written symbols, human knowledge and cultural heritage were preserved entirely through spoken traditions, rhythm, and communal memory. Human cognition was heavily adapted for storytelling and interpersonal mnemonic structures.",
-                source: "Walter Ong, <em>Orality and Literacy</em> — Examining how the spoken word structured early human consciousness and social bonds before externalized recording technologies."
-            },
-            {
-                indicator: "Stage 2 of 4",
-                title: "Manuscripts & Monastic Labor",
-                description: "Hand-copied texts produced by scribes and monks. Books were extraordinarily rare, taking months of skilled labor per volume. Knowledge was tightly controlled, scarce, and restricted to elite institutional spheres.",
-                source: "Course Module Readings on Pre-Print Media History — Analyzing the high friction and high cost associated with preserving and transmitting written knowledge."
-            },
-            {
-                indicator: "Stage 3 of 4",
-                title: "The Printing Press (Gutenberg, 15th Century)",
-                description: "Movable type revolutionized the spread of knowledge across Europe. It transformed books from elite luxury artifacts into mass media, standardizing languages and drastically accelerating scientific and philosophical revolutions.",
-                source: "Elizabeth Eisenstein, <em>The Printing Press as an Agent of Change</em> — Documenting the systemic shifts in worldviews triggered by mass reproducible text."
-            },
-            {
-                indicator: "Stage 4 of 4",
-                title: "Electronic & Algorithmic Age",
-                description: "From broadcast media to digital networks and autonomous artificial intelligence. Information is instantaneous and overwhelming. Algorithms now curate our realities, reshaping human attention, agency, and decision-making.",
-                source: "Course Core Themes & Mustafa Suleyman, <em>The Coming Wave</em> — Evaluating the profound dilemmas of technological acceleration and autonomous machine systems."
-            }
-        ];
-
-        let currentStep = 0;
-
-        function updateInfographic() {
-            const data = infographicData[currentStep];
-            document.getElementById('stepIndicator').innerText = data.indicator;
-            document.getElementById('stepTitle').innerText = data.title;
-            document.getElementById('stepDescription').innerText = data.description;
-            document.getElementById('stepSource').innerHTML = `<strong>Historical Source / Context:</strong> ${data.source}`;
-
-            // Update tab button highlights
-            const tabs = document.querySelectorAll('.tab-btn');
-            tabs.forEach((tab, index) => {
-                if (index === currentStep) {
-                    tab.classList.add('active');
-                } else {
-                    tab.classList.remove('active');
-                }
-            });
-        }
-
-        function nextStep() {
-            currentStep = (currentStep + 1) % infographicData.length;
-            updateInfographic();
-        }
-
-        function prevStep() {
-            currentStep = (currentStep - 1 + infographicData.length) % infographicData.length;
-            updateInfographic();
-        }
-
-        function goToStep(index) {
-            currentStep = index;
-            updateInfographic();
+/* ---------- ORIGINAL INFOGRAPHIC ---------- */
+const infographicData=[
+ {indicator:"Stage 1 of 4",title:"Orality (Spoken Word & Memory)",description:"Before written symbols, human knowledge and cultural heritage were preserved entirely through spoken traditions, rhythm, and communal memory. Human cognition was heavily adapted for storytelling and interpersonal mnemonic structures.",source:"Walter Ong, <em>Orality and Literacy</em>: how the spoken word structured early human consciousness and social bonds before externalized recording technologies."},
+ {indicator:"Stage 2 of 4",title:"Manuscripts & Monastic Labor",description:"Hand-copied texts produced by scribes and monks. Books were extraordinarily rare, taking months of skilled labor per volume. Knowledge was tightly controlled, scarce, and restricted to elite institutional spheres.",source:"Course Module Readings on Pre-Print Media History: the high friction and cost of preserving and transmitting written knowledge."},
+ {indicator:"Stage 3 of 4",title:"The Printing Press (Gutenberg, 15th Century)",description:"Movable type revolutionized the spread of knowledge across Europe. It transformed books from elite luxury artifacts into mass media, standardizing languages and accelerating scientific and philosophical revolutions.",source:"Elizabeth Eisenstein, <em>The Printing Press as an Agent of Change</em>: the systemic shifts in worldviews triggered by mass reproducible text."},
+ {indicator:"Stage 4 of 4",title:"Electronic & Algorithmic Age",description:"From broadcast media to digital networks and autonomous artificial intelligence. Information is instantaneous and overwhelming. Algorithms now curate our realities, reshaping human attention, agency, and decision-making.",source:"Course Core Themes &amp; Mustafa Suleyman, <em>The Coming Wave</em>: the dilemmas of technological acceleration and autonomous machine systems."}
+];
+let currentStep=0;
+function updateInfographic(){
+  const d=infographicData[currentStep];
+  stepIndicator.innerText=d.indicator; stepTitle.innerText=d.title; stepDescription.innerText=d.description;
+  stepSource.innerHTML=`<strong>Historical Source / Context:</strong> ${d.source}`;
+  document.querySelectorAll("#stepTabs .tab-btn").forEach((t,i)=>t.classList.toggle("active",i===currentStep));
+}
+function nextStep(){currentStep=(currentStep+1)%4;updateInfographic()}
+function prevStep(){currentStep=(currentStep+3)%4;updateInfographic()}
+function goToStep(i){currentStep=i;updateInfographic()}
+updateInfographic();
+</script>
+</body>
+</html>
         }
     </script>
 </body>
